@@ -2,12 +2,12 @@
 Makes a file for each page of the site from index.html, so every page has its own address
 (0dos.online/kairos, 0dos.online/products ...) with its own title and link preview.
 
-index.html is the only file to edit. After changing it, run:
+index.html is the only file to edit. GitHub runs this script by itself after every push that
+changes index.html (.github/workflows/build-pages.yml) and commits the files it writes:
+products.html, kairos.html, ..., 404.html and sitemap.xml. GitHub Pages serves kairos.html
+at 0dos.online/kairos.
 
-    python build-pages.py
-
-and commit the files it writes: products.html, kairos.html, ..., 404.html and sitemap.xml.
-GitHub Pages serves kairos.html at 0dos.online/kairos.
+To preview other pages on your computer before pushing, run:  python build-pages.py
 """
 import html
 import pathlib

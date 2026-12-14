@@ -1,0 +1,42 @@
+# Keeps the page files (kairos.html, products.html, ..., 404.html, sitemap.xml) in step with index.html.
+# Runs whenever index.html or build-pages.py changes on main, including edits made on github.com.
+name: Rebuild page files
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, build-pages.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the rebuilt files
+  pages: write      # to ask GitHub Pages to publish them
+
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the page files
+        run: python3 build-pages.py
+
+      - name: Commit them if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- '*.html' sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Page files already match index.html."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild page files from index.html"
+          git push
+          # a push made by this workflow doesn't start a Pages build on its own, so ask for one
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
