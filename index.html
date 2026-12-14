@@ -133,6 +133,27 @@
   .kairos-title{ font-size:clamp(40px,9vw,92px); line-height:1; }
   .kairos-date{ margin-top:12px; font-size:13px; letter-spacing:.2em; color:var(--grey); }
   .kairos-hero .copy{ max-width:520px; margin:16px auto 0; }
+
+  /* Kairos split header: photo bleeds off the left edge, title column lines up with the header's right edge */
+  #page-kairos{ background:radial-gradient(60% 50% at 78% 38%,rgba(201,165,94,.24),transparent 70%),linear-gradient(180deg,#1d1608 0%,#0e0c06 40%,var(--black) 75%); }
+  .kairos-top{ container-type:inline-size; display:grid; grid-template-columns:1fr 1fr; min-height:calc(100svh - var(--banner-h)); margin-top:calc(-1 * var(--header-h)); }
+  .ks-photo{ position:relative; overflow:hidden; -webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 34%); mask-image:linear-gradient(270deg,transparent 0%,#000 34%); }
+  .ks-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; transform:scale(1.04); animation:heroIn 1.6s cubic-bezier(.2,.7,.2,1) both; -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 20%); mask-image:linear-gradient(0deg,transparent 0%,#000 20%); }
+  .kairos-top .kairos-hero{ display:flex; flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; padding:calc(var(--header-h) + 80px) max(30px, calc((100cqw - 1200px) / 2 + 20px)) 30px 48px; }
+  .kairos-top .kairos-hero .copy{ max-width:420px; margin:18px 0 0; }
+  .ks-shop{ display:inline-block; margin-top:34px; font-family:'Anton',sans-serif; font-size:22px; letter-spacing:.04em; color:#d9b86f; padding-bottom:6px; background:linear-gradient(#d9b86f,#d9b86f) left bottom / 100% 2px no-repeat; transition:background-size .35s ease, letter-spacing .35s ease; }
+  .ks-shop:hover{ background-size:40% 2px; letter-spacing:.08em; }
+  #page-kairos .kairos-grid{ margin-top:40px; }
+  @media (prefers-reduced-motion: reduce){ .ks-photo img{ animation:none; } }
+  /* phones: photo fills the screen, title sits over it at the bottom */
+  @media(max-width:899px){
+    .kairos-top{ grid-template-columns:1fr; position:relative; min-height:calc(100svh - var(--banner-h) - 64px); }
+    .ks-photo{ position:absolute; inset:0; -webkit-mask-image:none; mask-image:none; }
+    .ks-photo::after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,#0e0c06 6%,rgba(14,12,6,.6) 45%,rgba(14,12,6,0) 75%); }
+    .ks-photo img{ -webkit-mask-image:none; mask-image:none; object-position:50% 15%; }
+    .kairos-top .kairos-hero{ position:relative; z-index:2; justify-content:flex-end; padding:0 24px 40px 30px; }
+  }
+  @media(max-width:480px){ .kairos-top .kairos-hero{ padding-left:24px; } }
   #page-kairos .kairos-grid{ display:grid; grid-template-columns:minmax(0,440px); justify-content:center; justify-items:center; margin:8px auto 0; }
   #page-kairos .kairos-grid .card{ width:100%; }
   .kairos-grid .card{ box-shadow:0 0 0 1px rgba(201,165,94,.22),0 14px 44px rgba(201,165,94,.07); }
@@ -948,13 +969,18 @@
   </section>
 
   <section class="page" id="page-kairos">
-    <div class="wrap">
+    <!-- split header, mirrored from the home hero: warm-graded photo on the left, title on the right -->
+    <div class="kairos-top">
+      <div class="ks-photo"><img src="/kairos-model.webp" alt="Woman in a black oversized tee and grey sweatpants" width="1080" height="1080" loading="lazy"></div>
       <div class="kairos-hero">
         <span class="kairos-eyebrow">KAIROS &middot; THE MOMENT</span>
         <h1 class="kairos-title">THE &ldquo;GRIT&rdquo; COLLECTION</h1>
         <p class="kairos-date">OUT NOW &middot; RELEASED 7.10.2026</p>
         <p class="copy">Three pieces: the tee, the sweatpants and the cap. Choose the size and print for each one on the card below.</p>
+        <a class="ks-shop" href="#kairos" data-scroll="kairosGrid">SHOP THE SET</a>
       </div>
+    </div>
+    <div class="wrap">
       <div class="grid kairos-grid" id="kairosGrid"></div>
       <div class="kairos-foot reveal">
         <p class="copy">Kairos is Greek for &quot;opportunity.&quot; It's not something you plan for. It just shows up. You either take it and let it bend your path somewhere new, or it slips by.<br><strong>Seize.</strong></p>
