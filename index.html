@@ -166,7 +166,14 @@
   .all-lit .story-q{ opacity:1; transform:none; }
 
   .recent-wrap{ margin-top:40px; padding-bottom:20px; }
-  .recent-row{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+  /* horizontal only: the padding gives the card hover lift room, so no vertical scrollbar appears */
+  .recent-row{ display:flex; gap:16px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x proximity; padding:10px 4px 18px; margin:-10px -4px 0; -webkit-overflow-scrolling:touch; }
+  /* thin custom scrollbar: a hairline track with a grey thumb that turns white on hover */
+  .recent-row::-webkit-scrollbar{ height:4px; }
+  .recent-row::-webkit-scrollbar-track{ background:var(--grey-line); border-radius:4px; margin:0 4px; }
+  .recent-row::-webkit-scrollbar-thumb{ background:var(--grey); border-radius:4px; }
+  .recent-row::-webkit-scrollbar-thumb:hover{ background:var(--white); }
+  @supports not selector(::-webkit-scrollbar){ .recent-row{ scrollbar-width:thin; scrollbar-color:var(--grey) var(--grey-line); } }
   .recent-row .card{ flex:0 0 190px; scroll-snap-align:start; }
 
   .copy-btn{ margin-left:8px; padding:3px 10px; border:1px solid var(--grey-line); border-radius:20px; background:none; color:var(--white); font-size:11px; letter-spacing:.06em; cursor:pointer; vertical-align:middle; }
